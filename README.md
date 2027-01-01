@@ -60,5 +60,3 @@ Usages : Exe2Jar.jar <option> <file>
 
 - Encrypt (Coming Soon)
 
-## License
-[Creative Commons Attribution-NonCommercial-NoDerivatives](http://creativecommons.org/licenses/by-nc-nd/4.0/)
