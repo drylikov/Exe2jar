@@ -1,62 +1,81 @@
-# Exe2jar
+# Exe2Jar
 
-This tool is a unpacker for Jar2Exe Windows executables
+<p>
+  <a href="https://github.com/drylikov/Exe2Jar/actions/workflows/ci.yml">
+    <img src="https://github.com/drylikov/Exe2Jar/actions/workflows/ci.yml/badge.svg?branch=drylikov" alt="CI" />
+  </a>
+  <img src="https://img.shields.io/badge/Java-8+-ED8B00?logo=openjdk&logoColor=white" alt="Java 8+" />
+  <a href="./LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" />
+  </a>
+</p>
 
-Jar2exe is a cross platform wrapper for JAR files that allows the execution of JAR files through a windows, linux or mac executable while the JRE is installed.
+An unpacker for [Jar2Exe](http://www.jar2exe.com/features) Windows executables.
 
-My unpacker recover the main JAR file from these executable
+Jar2Exe is a cross-platform wrapper that packages JAR files into Windows, Linux, or macOS executables. This tool recovers the main JAR file from supported executables.
 
-http://www.jar2exe.com/features
+> **Note:** This started as a small educational Java project focused on object-oriented programming.
 
-NOTE : This was a little school project with the goal to make a Java program that use Object programming.
+<p>
+  <img src="demo.gif" alt="Exe2Jar demo" />
+</p>
 
-![](demo.gif)
+## Why Java?
 
-## Why java ?
+The goal of this project was to practice writing an object-oriented Java application while building something practically useful.
 
-Again the goal of this project was to make a Java program, so I tried to make something useful
+## Disclaimer
 
-## Warning
+This type of wrapper is sometimes used to conceal malware. The objective of this project is to assist with analysis and reverse engineering of such executables.
 
-**This type of wrapper are used to hide malware, and my objective with this project is to help and simplify the analysis and the reverse of this type of executable.**
-
-**I have created this tool ONLY for EDUCATIONAL PURPOSES. This could be maliciously used and it's why I DO NOT GUARANTEE AND IS RESPONSIBLE, in no case, of such use.**
-
-**You are responsible of your actions towards this program.**
+This tool is created **strictly for educational purposes**. It may be misused, and the author provides no warranty and assumes no liability for any such use. You are responsible for your actions when using this program.
 
 ## Usage
 
+```text
+Usage : java -jar Exe2Jar.jar <option> <file>
+        -h                     : Show usage
+        -i <file>              : Show information about the executable
+        -u <outputFile> <file> : Unpack the jar file from the executable
 ```
-Usages : Exe2Jar.jar <option> <file>
-         -h                     : Show usages
-         -i <file>              : Show informations about the executable
-         -u <outputFile> <file> : Unpack the jar file from the executable
+
+## Build from Source
+
+Requires **JDK 8** or newer (no external dependencies):
+
+```bash
+mkdir -p build/classes dist
+find src -name '*.java' > sources.txt
+javac -encoding UTF-8 -source 1.8 -target 1.8 -d build/classes @sources.txt
+jar cfe dist/Exe2Jar.jar exe2jar.Exe2Jar -C build/classes .
 ```
+
+You can also open the project directly in Apache NetBeans (Apache Ant configuration is included in `build.xml` and `nbproject/`).
 
 ## Support
 
-**Options :**
-
+**Options:**
 - No options
 - Hide
 
-**Info :**
+**Info (`-i`):**
+- GUI 32-bit
+- GUI 64-bit
+- Console 32-bit
+- Console 64-bit
 
-- Gui 32 bit
-- Gui 64 bit
-- Console 32 bit
-- Console 64 bit
-
-**Unpack :**
-
-- Gui 32 bit
-- Gui 64 bit
-- Console 32 bit
-- Console 64 bit
-- Services 32 bit
-- Services 64 bit
+**Unpack (`-u`):**
+- GUI 32-bit
+- GUI 64-bit
+- Console 32-bit
+- Console 64-bit
+- Services 32-bit
+- Services 64-bit
 
 ## TODO
 
-- Encrypt (Coming Soon)
+- Encrypt (coming soon)
 
+## License
+
+[MIT](./LICENSE) © [Denis Rylikov](https://github.com/drylikov)
