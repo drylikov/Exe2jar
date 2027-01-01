@@ -16,19 +16,19 @@ public class Exe2Jar {
     static PE executable;
     static LicenceInfo info;
     static Unpacker unpack;
-    
+
     // Checkers
     static CommunCheck jar2exePaterns;
     static CommunCheck jar2exeVariants;
-    
-    // Liste des paterns
+
+    // List of patterns
     static ArrayList<CommunPatern> paternList;
-    // Liste des variants
+    // List of variants
     static ArrayList<CommunPatern> variantList;
 
     /**
-     * Entrypoint du programme
-     * 
+     * Program entry point
+     *
      * @param args the command line arguments
      */
     public static void main(String[] args) {
@@ -39,7 +39,7 @@ public class Exe2Jar {
     }
 
     /**
-     * Initialisation des signatures
+     * Initialize signatures
      */
     public static void initSignatures() {
 
@@ -58,28 +58,30 @@ public class Exe2Jar {
     }
 
     /**
-     * Verification des signatures
+     * Verify signatures
      */
     public static void checkingSignatures() {
 
         initSignatures();
 
         if (!jar2exePaterns.invoke(executable)) {
-            System.out.println("Ce n'est pas un executable jar2exe");
-            System.exit(0);
+            System.out.println("This is not a jar2exe executable");
+            executable.reader.Dispose();
+            System.exit(1);
         }
 
         if (!jar2exeVariants.invoke(executable)) {
-            System.out.println("variante inconnu");
-            System.exit(0);
+            System.out.println("Unknown variant");
+            executable.reader.Dispose();
+            System.exit(1);
         }
     }
 
     /**
-     * Recuperation du fichier jar
-     * 
-     * @param String file : path fichier
-     * @param String output : path de l'output
+     * Extract the JAR file from the executable
+     *
+     * @param file input executable path
+     * @param output output JAR path
      */
     public static void getJarFile(String file, String output) {
 
@@ -93,38 +95,43 @@ public class Exe2Jar {
 
         System.out.println("Supported        : " + unpack.supported());
 
-        // je ne fais pas d'exception car j'utiliser la valeur de retour 
         if (!unpack.supported()) {
             System.out.println("\r\nThis variant is not supported");
-            System.exit(0);
+            executable.reader.Dispose();
+            System.exit(1);
         }
 
         byte[] jarFile = unpack.getJarFileFromResource();
 
         Writer writer = new Writer(output);
 
-        // On ecrit le fichier java
+        // Write the extracted JAR file
         writer.writeBytes(jarFile);
 
-        int size = jarFile.length;
-        String type = "bytes";
+        double size = jarFile.length;
+        String unit = "bytes";
 
-        if (size > 1000) {
-            size /= 1000;
-            type = "Mo";
+        if (size >= 1_000_000) {
+            size /= 1_000_000;
+            unit = "MB";
+            System.out.printf("\r\nFile successfully extracted (about %.2f %s)%n", size, unit);
+        } else if (size >= 1_000) {
+            size /= 1_000;
+            unit = "KB";
+            System.out.printf("\r\nFile successfully extracted (about %.2f %s)%n", size, unit);
+        } else {
+            System.out.printf("\r\nFile successfully extracted (%d %s)%n", jarFile.length, unit);
         }
 
-        System.out.println("\r\nFile successfully extracted about " + size + " " + type);
-
         writer.Dispose();
-        
+
         executable.reader.Dispose();
     }
 
     /**
-     * Recuperation des informations du fichier jar
-     * 
-     * @param String path : path fichier
+     * Display information about the executable
+     *
+     * @param path input executable path
      */
     public static void getInfo(String path) {
 
@@ -146,11 +153,11 @@ public class Exe2Jar {
 
         executable.reader.Dispose();
     }
-    
+
     /**
-     * Interprete les arguments du l'execution du programme
-     * 
-     * @param String[] args : arguments
+     * Parse and execute command-line arguments
+     *
+     * @param args command-line arguments
      */
     public static void interpretCommands(String[] args) {
 
@@ -167,18 +174,19 @@ public class Exe2Jar {
             getJarFile(args[2], args[1]);
         } else {
             System.out.println("Invalid arguments");
+            System.exit(1);
         }
 
         System.exit(0);
     }
 
     /**
-     * Affiche les infos
+     * Print usage instructions
      */
     public static void printInfo() {
-        System.out.println("Usages : Exe2Jar.jar <option> <file>");
-        System.out.println("        -h                     : Show usages");
-        System.out.println("        -i <file>              : Show informations about the executable");
+        System.out.println("Usage : java -jar Exe2Jar.jar <option> <file>");
+        System.out.println("        -h                     : Show usage");
+        System.out.println("        -i <file>              : Show information about the executable");
         System.out.println("        -u <outputFile> <file> : Unpack the jar file from the executable");
     }
 }
