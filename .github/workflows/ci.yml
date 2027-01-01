@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [drylikov]
+  pull_request:
+    branches: [drylikov]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+
+      - name: Compile sources
+        run: |
+          mkdir -p build/classes dist
+          find src -name '*.java' > sources.txt
+          javac -encoding UTF-8 -source 1.8 -target 1.8 -d build/classes @sources.txt
+
+      - name: Build JAR
+        run: jar cfe dist/Exe2Jar.jar exe2jar.Exe2Jar -C build/classes .
+
+      - name: Smoke test CLI
+        run: java -jar dist/Exe2Jar.jar -h
